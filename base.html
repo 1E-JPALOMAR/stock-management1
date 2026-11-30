@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tindahan Stock Tracker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#667085;--pri:#0f766e;--bad:#b42318;--warn:#fff4e5;--bd:#e4e7ec}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b202b;--tx:#eef0f4;--mut:#9aa3b2;--pri:#2dd4bf;--bad:#f97066;--warn:#3a2a10;--bd:#2c3342}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+nav{display:flex;gap:16px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+nav b{margin-right:auto}a{color:var(--pri);text-decoration:none}
+main{max-width:1050px;margin:20px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:16px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stats .card{flex:1;min-width:140px;margin:0}.stats h2{margin:4px 0 0}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:middle}
+.wrap{overflow-x:auto}tr.low{background:var(--warn)}
+input,select,button{font:inherit;padding:7px 9px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+button{background:var(--pri);color:#fff;border:0;cursor:pointer}button.d{background:var(--bad)}
+.badge{padding:2px 8px;border-radius:99px;font-size:12px;background:var(--bd)}.badge.low{background:var(--bad);color:#fff}
+.msg{padding:10px 14px;border-radius:6px;margin-bottom:10px}.msg.ok{background:#d1fadf;color:#05603a}.msg.error{background:#fee4e2;color:#912018}
+form.inline{display:flex;gap:4px;flex-wrap:wrap}form.inline input[type=number]{width:64px}
+label{display:block;margin:10px 0 4px;color:var(--mut)}
+</style></head><body>
+<nav><b>🏪 Tindahan Stock Tracker</b>
+{% if session.user %}
+<a href="{{ url_for('index') }}">Stocks</a><a href="{{ url_for('history') }}">History</a>
+{% if session.role=='admin' %}<a href="{{ url_for('users') }}">Staff</a>{% endif %}
+<span>{{ session.user }} ({{ session.role }}) · <a href="{{ url_for('logout') }}">Logout</a></span>
+{% endif %}</nav>
+<main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="msg {{c}}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main></body></html>

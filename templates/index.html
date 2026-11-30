@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block body %}
+<div class="stats">
+<div class="card"><small>Products</small><h2>{{ products|length }}</h2></div>
+<div class="card"><small>Low / out of stock</small><h2 style="color:var(--bad)">{{ low }}</h2></div>
+<div class="card"><small>Stock value</small><h2>₱{{ '%.2f'|format(value) }}</h2></div>
+</div>
+<div class="card">
+<form class="inline" style="margin-bottom:12px">
+<input name="q" value="{{ q }}" placeholder="Search product or category"><button>Search</button>
+{% if session.role=='admin' %}<a href="{{ url_for('product_form') }}" style="margin-left:auto">+ Add product</a>{% endif %}
+</form>
+<div class="wrap"><table>
+<tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Record movement</th>{% if session.role=='admin' %}<th></th>{% endif %}</tr>
+{% for p in products %}
+<tr class="{{ 'low' if p.quantity <= p.reorder_level }}">
+<td>{{ p.name }}</td><td>{{ p.category }}</td><td>₱{{ '%.2f'|format(p.price) }}</td>
+<td>{{ p.quantity }} {% if p.quantity <= p.reorder_level %}<span class="badge low">{{ 'OUT' if p.quantity==0 else 'LOW' }}</span>{% endif %}</td>
+<td><form class="inline" method="post" action="{{ url_for('move', pid=p.id) }}">
+<select name="kind"><option value="out">Sold / out</option><option value="in">Restock / in</option></select>
+<input type="number" name="qty" min="1" value="1"><input name="note" placeholder="note"><button>Save</button></form></td>
+{% if session.role=='admin' %}<td><a href="{{ url_for('product_form', pid=p.id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete_product', pid=p.id) }}" style="display:inline" onsubmit="return confirm('Delete this product?')"><button class="d">✕</button></form></td>{% endif %}
+</tr>
+{% else %}<tr><td colspan="6">No products found.</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

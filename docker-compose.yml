@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: YOUR_DOCKERHUB_USERNAME/sari-sari-stock:latest
+    container_name: sari-sari-stock
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-this-secret}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      DB_PATH: /data/store.db
+    volumes:
+      - store_data:/data   # keeps stock data even if the container is removed
+    restart: unless-stopped
+
+volumes:
+  store_data:

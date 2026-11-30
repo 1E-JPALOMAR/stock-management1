@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card" style="max-width:460px"><h2>Add staff account</h2>
+<form method="post"><label>Username</label><input name="username" required style="width:100%">
+<label>Password</label><input name="password" type="password" required style="width:100%">
+<p><button>Create</button></p></form></div>
+<div class="card"><h2>Accounts</h2><table><tr><th>Username</th><th>Role</th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role }}</td></tr>{% endfor %}</table></div>{% endblock %}
